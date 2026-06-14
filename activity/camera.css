@@ -1,0 +1,563 @@
+/* Camera Studio Styles - Premium Glassmorphism & Cyberpunk Theme */
+
+:root {
+    --primary: #ff3399;
+    --primary-glow: rgba(255, 51, 153, 0.4);
+    --secondary: #33ccff;
+    --secondary-glow: rgba(51, 204, 255, 0.4);
+    --accent: #9933ff;
+    --bg-dark: #070714;
+    --card-bg: rgba(20, 20, 35, 0.6);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f0f0f8;
+    --text-muted: #a0a0c0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Background animated glow orbs */
+body::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(153, 51, 255, 0.15) 0%, rgba(7, 7, 20, 0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Grid Layout */
+.camera-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr 120px;
+    height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* Sidebar styling */
+.sidebar {
+    background: rgba(10, 10, 25, 0.8);
+    border-right: 1px solid var(--card-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    z-index: 2;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.nav-btn i {
+    font-size: 1.2rem;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.gallery-nav:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    box-shadow: 0 4px 15px var(--secondary-glow);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.control-group h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+/* Timer Selection buttons */
+.timer-selector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.timer-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    padding: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.timer-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.timer-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* Zoom Slider */
+.zoom-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 8px 12px;
+    border-radius: 12px;
+}
+
+.zoom-slider-container button {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    cursor: pointer;
+    padding: 4px;
+    font-size: 0.9rem;
+    transition: transform 0.1s;
+}
+
+.zoom-slider-container button:active {
+    transform: scale(0.85);
+}
+
+#zoom-slider {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.15);
+    outline: none;
+}
+
+#zoom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--secondary);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--secondary-glow);
+    transition: transform 0.2s;
+}
+
+#zoom-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+}
+
+.zoom-value {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+/* Main Viewport styling */
+.viewport-container {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 4/3;
+    background: #000;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--card-border);
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+    transition: transform 0.1s ease-out;
+}
+
+/* Filter CSS Overlay rules */
+.filter-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: soft-light;
+    transition: background-color 0.3s ease;
+}
+
+.flash-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.flash-active {
+    animation: flashEffect 0.4s ease-out;
+}
+
+@keyframes flashEffect {
+    0% { opacity: 0.85; }
+    100% { opacity: 0; }
+}
+
+/* Countdown Clock display overlay */
+.countdown-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 9rem;
+    font-weight: 800;
+    color: white;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 4;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    text-shadow: 0 0 30px var(--primary-glow);
+}
+
+.countdown-active {
+    opacity: 1;
+    animation: pulseNumber 1s ease-in-out infinite;
+}
+
+@keyframes pulseNumber {
+    0% { transform: scale(1.2); opacity: 0.8; }
+    50% { transform: scale(1.0); opacity: 1; }
+    100% { transform: scale(0.85); opacity: 0; }
+}
+
+/* Recording Status Panel */
+.recording-status {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(20, 20, 30, 0.75);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    padding: 8px 14px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 3;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+}
+
+.recording-status.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.recording-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff3333;
+    box-shadow: 0 0 8px #ff3333;
+    animation: blinkRec 1s infinite alternate;
+}
+
+@keyframes blinkRec {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+#recording-time {
+    font-family: monospace;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+/* Bottom Filters Panel */
+.filters-panel {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filters-panel h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.filters-carousel {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 5px 0 10px 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+
+.filters-carousel::-webkit-scrollbar {
+    height: 4px;
+}
+
+.filters-carousel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+/* Individual Filter Cards */
+.filter-card {
+    flex: 0 0 85px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.filter-card:hover {
+    transform: translateY(-3px);
+}
+
+.filter-preview {
+    width: 100%;
+    height: 50px;
+    border-radius: 8px;
+    background-image: url("https://images.pexels.com/photos/3408744/pexels-photo-3408744.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=250");
+    background-size: cover;
+    background-position: center;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+/* Live CSS filters mapping in stylesheet */
+.filter-card.active .filter-preview {
+    border-color: var(--secondary);
+    box-shadow: 0 0 10px var(--secondary-glow);
+}
+
+.filter-card span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.filter-card.active span {
+    color: var(--text-main);
+}
+
+/* Apply filters to previews */
+.filter-preview.yellow::before {
+    content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(255, 255, 0, 0.15); mix-blend-mode: soft-light;
+}
+.filter-preview.purple::before {
+    content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(102, 0, 255, 0.15); mix-blend-mode: soft-light;
+}
+.filter-preview.green::before {
+    content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0, 255, 153, 0.15); mix-blend-mode: soft-light;
+}
+.filter-preview.blue::before {
+    content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0, 153, 255, 0.15); mix-blend-mode: soft-light;
+}
+.filter-preview.red::before {
+    content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(255, 0, 0, 0.15); mix-blend-mode: soft-light;
+}
+.filter-preview.sepia {
+    filter: sepia(0.8);
+}
+.filter-preview.grayscale {
+    filter: grayscale(1);
+}
+
+/* Right Capture controls panel */
+.capture-controls {
+    background: rgba(10, 10, 25, 0.8);
+    border-left: 1px solid var(--card-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    z-index: 2;
+}
+
+/* Capture Shutter style button */
+.action-btn {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.capture-action {
+    background: transparent;
+    border: 5px solid white;
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+.capture-inner {
+    width: 55px;
+    height: 55px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.capture-action:hover {
+    transform: scale(1.1);
+}
+
+.capture-action:active .capture-inner {
+    transform: scale(0.85);
+}
+
+/* Record Trigger style button */
+.record-action {
+    background: transparent;
+    border: 5px solid white;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+}
+
+.record-inner {
+    width: 53px;
+    height: 53px;
+    background: #ff3333;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.record-action:hover {
+    transform: scale(1.08);
+    border-color: #ff3333;
+}
+
+/* Morph inner red button to square on active record state */
+.record-action.recording {
+    border-color: #ff3333;
+    box-shadow: 0 0 20px rgba(255, 51, 51, 0.4);
+    animation: pulseRecordBorder 1.5s infinite;
+}
+
+.record-action.recording .record-inner {
+    border-radius: 20%;
+    transform: scale(0.6);
+}
+
+@keyframes pulseRecordBorder {
+    0% { box-shadow: 0 0 15px rgba(255, 51, 51, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(255, 51, 51, 0.7); }
+    100% { box-shadow: 0 0 15px rgba(255, 51, 51, 0.4); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .camera-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+    
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--card-border);
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    .sidebar .control-group {
+        display: none; /* Hide timers/zoom in sidebar on small screen */
+    }
+
+    .viewport-container {
+        padding: 15px;
+    }
+
+    .capture-controls {
+        flex-direction: row;
+        border-left: none;
+        border-top: 1px solid var(--card-border);
+        padding: 20px;
+        justify-content: space-evenly;
+        height: 120px;
+    }
+}

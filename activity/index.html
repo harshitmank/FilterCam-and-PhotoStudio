@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FilterCam & Photobooth Studio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Background Glow Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="dashboard-container">
+        <header>
+            <h1>Creative Studio</h1>
+            <p>Capture videos with live filters, create beautiful styled photobooth strips, and design retro polaroids with custom stickers.</p>
+        </header>
+
+        <main class="menu-grid">
+            <!-- Camera Studio Card -->
+            <a href="camera.html" class="menu-card camera-card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-camera"></i>
+                </div>
+                <div class="card-content">
+                    <h2>Camera Studio</h2>
+                    <p>Stream with real-time color filters, adjust zoom levels, and capture instant snaps or record video clips directly to your local vault.</p>
+                </div>
+                <div class="card-action">
+                    <span>Launch Camera</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- Photobooth Studio Card -->
+            <a href="photobooth.html" class="menu-card booth-card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-images"></i>
+                </div>
+                <div class="card-content">
+                    <h2>Photobooth Studio</h2>
+                    <p>Build 4-cut aesthetic vertical strips, 2x2 grids, or classic polaroids. Customize frame colors, and decorate with gorgeous resizable, rotatable stickers.</p>
+                </div>
+                <div class="card-action">
+                    <span>Enter Photobooth</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- Media Vault Card -->
+            <a href="gallery.html" class="menu-card gallery-card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-box-archive"></i>
+                </div>
+                <div class="card-content">
+                    <h2>Media Vault</h2>
+                    <p>Explore your entire creative archive. Play recorded videos, download high-definition snaps, and export your designed photobooth strips.</p>
+                </div>
+                <div class="card-action">
+                    <span>Open Vault</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Creative Camera & Photobooth Studio. Powered by local IndexedDB storage.</p>
+        </footer>
+    </div>
+</body>
+</html>

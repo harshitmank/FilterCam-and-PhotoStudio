@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photobooth Studio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="photobooth.css">
+</head>
+<body>
+    <div class="photobooth-layout">
+        <!-- Main Sidebar (Left): Session Flow & Pool -->
+        <aside class="side-panel left-panel">
+            <a href="index.html" class="nav-btn"><i class="fa-solid fa-house"></i> Home</a>
+
+            <!-- Step Wizard Nav -->
+            <div class="step-wizard">
+                <button class="step-nav-btn active" id="btn-goto-capture" data-step="1">
+                    <span class="step-num">1</span> Capture Snaps
+                </button>
+                <button class="step-nav-btn" id="btn-goto-arrange" data-step="2">
+                    <span class="step-num">2</span> Arrange & Design
+                </button>
+            </div>
+
+            <!-- Panel Section: Photo Pool (Film Roll) -->
+            <section class="panel-section">
+                <h3>Photo Pool (Max 8)</h3>
+                <div class="photo-pool-grid" id="photo-pool-grid">
+                    <!-- 8 empty/filled frames -->
+                </div>
+                <div class="pool-actions">
+                    <label for="pool-upload" class="upload-btn">
+                        <i class="fa-solid fa-upload"></i> Upload to Pool
+                    </label>
+                    <input type="file" id="pool-upload" accept="image/*" multiple>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Central Workspace: Switchable Step Viewports -->
+        <main class="workspace-area">
+            
+            <!-- STEP 1 VIEWPORT: Big Screen Capture View -->
+            <div id="view-capture-step" class="step-viewport active">
+                <div class="big-camera-container">
+                    <video id="big-webcam" autoplay playsinline muted></video>
+                    <!-- Countdown overlay -->
+                    <div id="big-countdown" class="big-countdown">3</div>
+                    <!-- Red blinking indicator -->
+                    <div class="big-camera-badge">
+                        <span class="cam-live-dot"></span> LIVE
+                    </div>
+                </div>
+
+                <div class="capture-controls-bar">
+                    <!-- Shutter Timer -->
+                    <div class="timer-control-box">
+                        <span>Timer:</span>
+                        <div class="timer-pills">
+                            <button class="timer-pill" data-time="3">3s</button>
+                            <button class="timer-pill active" data-time="5">5s</button>
+                            <button class="timer-pill" data-time="10">10s</button>
+                        </div>
+                    </div>
+
+                    <!-- Capture Action Triggers -->
+                    <div class="shutter-triggers">
+                        <button id="btn-capture-single" class="capture-trigger-btn primary">
+                            <i class="fa-solid fa-camera"></i> Take Snap
+                        </button>
+                        <button id="btn-capture-auto8" class="capture-trigger-btn secondary">
+                            <i class="fa-solid fa-bolt"></i> Auto-Capture 8 Shots
+                        </button>
+                    </div>
+
+                    <button id="btn-proceed-design" class="proceed-btn">
+                        Proceed to Design <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <button id="btn-mirror-toggle" class="mirror-toggle-btn active" title="Toggle Mirror">
+                        <i class="fa-solid fa-left-right"></i> Mirror
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2 VIEWPORT: Arrange & Sticker Studio -->
+            <div id="view-arrange-step" class="step-viewport">
+                <!-- Top layout templates selector -->
+                <div class="top-template-selector">
+                    <button class="layout-template-btn active" data-layout="strip">4-Cut Strip</button>
+                    <button class="layout-template-btn" data-layout="grid">2x2 Grid</button>
+                    <button class="layout-template-btn" data-layout="polaroid">Polaroid</button>
+                </div>
+
+                <div class="arrange-workspace">
+                    <!-- Template Zoom Control Bar -->
+                    <div class="zoom-control-bar">
+                        <button class="zoom-btn" id="zoom-out-btn" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+                        <input type="range" id="template-zoom-slider" min="50" max="150" value="100" step="5">
+                        <button class="zoom-btn" id="zoom-in-btn" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
+                        <span id="zoom-label">100%</span>
+                        <button class="zoom-btn" id="zoom-reset-btn" title="Reset Zoom"><i class="fa-solid fa-arrows-to-dot"></i></button>
+                    </div>
+                    <div class="workspace-scroll">
+                        <!-- Live Photobooth Canvas -->
+                        <div id="photobooth-frame" class="photobooth-frame strip-layout" style="--frame-color: #0b0f24;">
+                            
+                            <!-- Photos slots container -->
+                            <div id="slots-container" class="slots-container">
+                                <!-- Dynamic slots generated via JS -->
+                            </div>
+
+                            <!-- Stickers overlay container -->
+                            <div id="stickers-container" class="stickers-container">
+                                <!-- Draggable elements spawned here -->
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Slot Filters Toolbar (Only active when a slot is selected) -->
+                    <div class="slot-filter-toolbar" id="slot-filter-toolbar">
+                        <span class="toolbar-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Apply Filter:</span>
+                        <div class="filter-options-grid">
+                            <button class="filter-opt-btn active" data-filter="normal">Original</button>
+                            <button class="filter-opt-btn" data-filter="bw1">BW1 (Noir)</button>
+                            <button class="filter-opt-btn" data-filter="bw2">BW2 (Vintage)</button>
+                            <button class="filter-opt-btn" data-filter="brighten">Brighten</button>
+                            <button class="filter-opt-btn" data-filter="bright">Bright</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="workspace-hints">
+                <p id="workspace-hint-text">Step 1: Capture up to 8 photos using the shutter or upload local images into your pool.</p>
+            </div>
+        </main>
+
+        <!-- Right Sidebar (Right): Styling & Accessories -->
+        <aside class="side-panel right-panel">
+            
+            <!-- Customize Frame Panel -->
+            <section class="panel-section">
+                <h3>Frame Customization</h3>
+                
+                <!-- Background Picker Options -->
+                <div class="design-row">
+                    <label>Colors:</label>
+                    <div class="frame-colors">
+                        <div class="color-swatch active" style="background-color: #0b0f24" data-color="#0b0f24"></div>
+                        <div class="color-swatch" style="background-color: #ffffff" data-color="#ffffff"></div>
+                        <div class="color-swatch" style="background-color: #ffb3d9" data-color="#ffb3d9"></div>
+                        <div class="color-swatch" style="background-color: #b3e6ff" data-color="#b3e6ff"></div>
+                        <div class="color-swatch" style="background-color: #ccb3ff" data-color="#ccb3ff"></div>
+                        <div class="color-swatch swatch-gradient" style="background: linear-gradient(135deg, #ff99c8, #fcf6bd, #d0f4de, #a9def9, #e4c1f9)" data-color="gradient"></div>
+                    </div>
+                </div>
+
+                <!-- Custom background picker (Any Color) -->
+                <div class="design-row color-picker-row">
+                    <label for="custom-color-picker">Any Color Picker:</label>
+                    <input type="color" id="custom-color-picker" value="#0b0f24">
+                </div>
+
+                <!-- Padding / Spacing controls -->
+                <div class="design-row slider-row" id="border-padding-row">
+                    <div class="slider-header">
+                        <label>Border Padding</label>
+                        <span id="border-padding-val">20px</span>
+                    </div>
+                    <input type="range" id="border-padding-slider" min="10" max="40" value="20">
+                </div>
+
+                <div class="design-row slider-row" id="corner-roundness-row">
+                    <div class="slider-header">
+                        <label>Corner Roundness</label>
+                        <span id="corner-roundness-val">8px</span>
+                    </div>
+                    <input type="range" id="corner-roundness-slider" min="0" max="24" value="8">
+                </div>
+
+                <!-- Photo Rotation in Pool -->
+                <div class="design-row">
+                    <label style="font-size:0.85rem;color:var(--text-muted);">Pool Photo Rotation:</label>
+                    <p style="font-size:0.75rem;color:var(--text-muted);margin-top:2px;">Hover a pool photo and click <strong style="color:white;">↻</strong> to rotate it 90°.</p>
+                </div>
+            </section>
+
+            <!-- Decorative Accessories -->
+            <section class="panel-section stickers-section">
+                <h3>Decorative Items</h3>
+                <!-- Stickers Drawer Tabs -->
+                <div class="sticker-tabs">
+                    <button class="sticker-tab-btn active" data-tab="vector">Stickers</button>
+                    <button class="sticker-tab-btn" data-tab="emoji">Cute Emojis</button>
+                </div>
+                <!-- Interactive Stickers/Emojis Container -->
+                <div class="stickers-drawer" id="stickers-drawer">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+
+            <!-- Compilation / Export Actions -->
+            <section class="panel-section export-section">
+                <h3>Compile & Save</h3>
+                <button id="btn-save-vault" class="action-btn-styled vault-action">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Save to Vault
+                </button>
+                <button id="btn-download-strip" class="action-btn-styled download-action">
+                    <i class="fa-solid fa-download"></i> Download PNG
+                </button>
+            </section>
+
+        </aside>
+    </div>
+
+    <!-- Scripts -->
+    <script src="db.js"></script>
+    <script src="audio.js"></script>
+    <script src="stickers.js"></script>
+    <script src="photobooth.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+/* Dashboard Styles - Modern Glassmorphism & Cyberpunk Theme */
+
+:root {
+    --primary: #ff3399;
+    --primary-glow: rgba(255, 51, 153, 0.4);
+    --secondary: #33ccff;
+    --secondary-glow: rgba(51, 204, 255, 0.4);
+    --accent: #9933ff;
+    --bg-dark: #070714;
+    --card-bg: rgba(20, 20, 35, 0.6);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f0f0f8;
+    --text-muted: #a0a0c0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background animated glow orbs */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 0;
+    opacity: 0.4;
+    pointer-events: none;
+    animation: pulse 12s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+    width: 450px;
+    height: 450px;
+    background: var(--primary);
+    top: -10%;
+    left: 10%;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: var(--accent);
+    bottom: -10%;
+    right: 10%;
+    animation-delay: -4s;
+}
+
+.orb-3 {
+    width: 350px;
+    height: 350px;
+    background: var(--secondary);
+    top: 40%;
+    right: 20%;
+    animation-delay: -8s;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(30px, -40px) scale(1.15);
+    }
+    100% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+}
+
+/* Dashboard Wrapper */
+.dashboard-container {
+    width: 90%;
+    max-width: 1200px;
+    z-index: 1;
+    padding: 40px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header Section */
+header {
+    margin-bottom: 50px;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #fff 20%, var(--text-muted) 50%, var(--primary) 80%, var(--secondary) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 5s linear infinite;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Card Grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    width: 100%;
+    margin-bottom: 50px;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+/* Glassmorphic Cards */
+.menu-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 40px 30px;
+    text-decoration: none;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Custom glow borders on hover */
+.menu-card.camera-card:hover {
+    box-shadow: 0 0 30px var(--primary-glow), inset 0 0 15px rgba(255, 51, 153, 0.1);
+    border-color: var(--primary);
+}
+
+.menu-card.booth-card:hover {
+    box-shadow: 0 0 30px rgba(153, 51, 255, 0.4), inset 0 0 15px rgba(153, 51, 255, 0.1);
+    border-color: var(--accent);
+}
+
+.menu-card.gallery-card:hover {
+    box-shadow: 0 0 30px var(--secondary-glow), inset 0 0 15px rgba(51, 204, 255, 0.1);
+    border-color: var(--secondary);
+}
+
+/* Card Icons */
+.card-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 2.5rem;
+    position: relative;
+    transition: transform 0.4s ease;
+}
+
+.camera-card .card-icon {
+    background: linear-gradient(135deg, #ff3399, #ff0055);
+    box-shadow: 0 8px 20px rgba(255, 51, 153, 0.3);
+}
+
+.booth-card .card-icon {
+    background: linear-gradient(135deg, #9933ff, #6600cc);
+    box-shadow: 0 8px 20px rgba(153, 51, 255, 0.3);
+}
+
+.gallery-card .card-icon {
+    background: linear-gradient(135deg, #33ccff, #0088cc);
+    box-shadow: 0 8px 20px rgba(51, 204, 255, 0.3);
+}
+
+.menu-card:hover .card-icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+/* Card Content */
+.card-content h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+/* Action Buttons */
+.card-action {
+    width: 100%;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.camera-card:hover .card-action {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 4px 15px rgba(255, 51, 153, 0.4);
+}
+
+.booth-card:hover .card-action {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 4px 15px rgba(153, 51, 255, 0.4);
+}
+
+.gallery-card:hover .card-action {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    box-shadow: 0 4px 15px rgba(51, 204, 255, 0.4);
+}
+
+/* Footer styling */
+footer {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: auto;
+    animation: fadeIn 1.2s ease-out;
+}
+
+/* Keyframe Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes shineText {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.6rem;
+    }
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}

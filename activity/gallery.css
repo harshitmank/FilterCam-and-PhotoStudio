@@ -1,0 +1,368 @@
+/* Media Vault Gallery Styles - Premium Glassmorphism */
+
+:root {
+    --primary: #ff3399;
+    --primary-glow: rgba(255, 51, 153, 0.4);
+    --secondary: #33ccff;
+    --secondary-glow: rgba(51, 204, 255, 0.4);
+    --accent: #9933ff;
+    --bg-dark: #070714;
+    --card-bg: rgba(20, 20, 35, 0.6);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f0f0f8;
+    --text-muted: #a0a0c0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 40px 20px;
+    overflow-y: scroll;
+}
+
+.gallery-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Header styling */
+.gallery-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+}
+
+.back-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s;
+}
+
+.back-btn:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(-3px);
+}
+
+.gallery-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-top: 10px;
+    background: linear-gradient(135deg, white, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gallery-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* Tabs switcher */
+.gallery-tabs {
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 10px;
+    overflow-x: auto;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.tab-btn:hover {
+    color: white;
+    background: rgba(255,255,255,0.03);
+}
+
+.tab-btn.active {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 12px rgba(153, 51, 255, 0.3);
+}
+
+/* Media Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+/* Custom cards */
+.media-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 3/4;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+}
+
+.media-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.media-content {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.media-content img, .media-content video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Visual Type Badge overlay */
+.media-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(10, 10, 20, 0.75);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-video {
+    color: var(--secondary);
+    border-color: rgba(51, 204, 255, 0.3);
+}
+
+.badge-photobooth {
+    color: var(--primary);
+    border-color: rgba(255, 51, 153, 0.3);
+}
+
+/* Actions Overlay revealed on Hover */
+.media-actions-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(5, 5, 12, 0.65);
+    backdrop-filter: blur(6px);
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.media-card:hover .media-actions-overlay {
+    opacity: 1;
+}
+
+.action-icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: white;
+    border: none;
+    color: var(--bg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.action-icon-btn:hover {
+    transform: scale(1.12);
+}
+
+.btn-view-fs:hover {
+    background: var(--secondary);
+    color: white;
+    box-shadow: 0 4px 12px var(--secondary-glow);
+}
+
+.btn-download-card:hover {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 12px rgba(153, 51, 255, 0.4);
+}
+
+.btn-delete-card:hover {
+    background: #ff3333;
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 51, 51, 0.4);
+}
+
+/* Empty Vault details */
+.empty-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    gap: 14px;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: rgba(255,255,255,0.1);
+}
+
+.empty-state h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.empty-state p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* Lightbox Modal */
+.lightbox-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(5, 5, 12, 0.96);
+    z-index: 100;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    user-select: none;
+    z-index: 105;
+}
+
+.lightbox-close:hover {
+    color: var(--primary);
+    transform: rotate(90deg);
+}
+
+.lightbox-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 90%;
+    max-height: 90vh;
+}
+
+#lightbox-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-height: 75vh;
+}
+
+#lightbox-content img, #lightbox-content video {
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    border: 1px solid var(--card-border);
+}
+
+.lightbox-actions {
+    display: flex;
+    gap: 14px;
+}
+
+.lightbox-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.lightbox-btn.download {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 10px var(--primary-glow);
+}
+
+.lightbox-btn.download:hover {
+    background: #e60073;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px var(--primary-glow);
+}
+
+.lightbox-btn.delete {
+    background: rgba(255, 51, 51, 0.15);
+    border: 1px solid #ff3333;
+    color: #ff4d4d;
+}
+
+.lightbox-btn.delete:hover {
+    background: #ff3333;
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 51, 51, 0.4);
+}

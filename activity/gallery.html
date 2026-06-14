@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Media Vault</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="gallery.css" />
+</head>
+<body>
+    <div class="gallery-layout">
+        <!-- Header Controls -->
+        <header class="gallery-header">
+            <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+            <h1>Media Vault</h1>
+            <p>Your local creative archive, saved directly in browser IndexedDB.</p>
+        </header>
+
+        <!-- Category Tabs -->
+        <nav class="gallery-tabs">
+            <button class="tab-btn active" data-type="all">All Items</button>
+            <button class="tab-btn" data-type="photo">Snaps</button>
+            <button class="tab-btn" data-type="video">Video Clips</button>
+            <button class="tab-btn" data-type="photobooth">Photobooths</button>
+        </nav>
+
+        <!-- Main Media Grid -->
+        <main class="gallery-grid" id="gallery-grid">
+            <!-- Loaded dynamically from IndexedDB -->
+        </main>
+
+        <!-- Empty Vault Placeholder -->
+        <div id="empty-state" class="empty-state">
+            <i class="fa-regular fa-folder-open"></i>
+            <h2>Your vault is empty</h2>
+            <p>Go to the Camera Studio or Photobooth Studio to capture some memories!</p>
+        </div>
+    </div>
+
+    <!-- Lightbox Fullscreen Modal -->
+    <div id="lightbox" class="lightbox-modal">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <div class="lightbox-content-wrapper">
+            <div id="lightbox-content">
+                <!-- Image or Video rendered dynamically -->
+            </div>
+            <div class="lightbox-actions">
+                <button id="lightbox-download" class="lightbox-btn download"><i class="fa-solid fa-download"></i> Download</button>
+                <button id="lightbox-delete" class="lightbox-btn delete"><i class="fa-solid fa-trash"></i> Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="db.js"></script>
+    <script src="gallery.js"></script>
+</body>
+</html>

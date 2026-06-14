@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Studio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="camera.css">
+</head>
+<body>
+    <div class="camera-layout">
+        <!-- Main Sidebar Controls -->
+        <aside class="sidebar">
+            <a href="index.html" class="nav-btn" title="Back to Dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            
+            <div class="control-group">
+                <h3>Timer</h3>
+                <div class="timer-selector">
+                    <button class="timer-btn active" data-time="0">Off</button>
+                    <button class="timer-btn" data-time="3">3s</button>
+                    <button class="timer-btn" data-time="5">5s</button>
+                    <button class="timer-btn" data-time="10">10s</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Zoom</h3>
+                <div class="zoom-slider-container">
+                    <button id="zoom-out-btn"><i class="fa-solid fa-minus"></i></button>
+                    <input type="range" id="zoom-slider" min="1" max="3" step="0.1" value="1">
+                    <button id="zoom-in-btn"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="zoom-value">1.0x</div>
+            </div>
+
+            <a href="gallery.html" class="nav-btn gallery-nav" title="View Gallery">
+                <i class="fa-solid fa-images"></i>
+                <span>Gallery</span>
+            </a>
+        </aside>
+
+        <!-- Central Capture Zone -->
+        <main class="viewport-container">
+            <div class="video-wrapper">
+                <video id="webcam-preview" autoplay playsinline></video>
+                <!-- Live Color Filter Layer -->
+                <div id="filter-overlay" class="filter-layer"></div>
+                <!-- Shutter Flash Overlay -->
+                <div id="flash-overlay" class="flash-overlay"></div>
+                <!-- Countdown Overlay -->
+                <div id="countdown-overlay" class="countdown-overlay"></div>
+                <!-- Recording Overlay -->
+                <div id="recording-status" class="recording-status">
+                    <span class="recording-dot"></span>
+                    <span id="recording-time">00:00</span>
+                </div>
+            </div>
+
+            <!-- Bottom Live Filters Selector -->
+            <section class="filters-panel">
+                <h3>Live Filters</h3>
+                <div class="filters-carousel">
+                    <div class="filter-card active" data-filter="none">
+                        <div class="filter-preview none"></div>
+                        <span>Original</span>
+                    </div>
+                    <div class="filter-card" data-filter="yellow" style="--filter-color: rgba(255, 255, 0, 0.15)">
+                        <div class="filter-preview yellow"></div>
+                        <span>Golden Hour</span>
+                    </div>
+                    <div class="filter-card" data-filter="purple" style="--filter-color: rgba(102, 0, 255, 0.15)">
+                        <div class="filter-preview purple"></div>
+                        <span>Neon Violet</span>
+                    </div>
+                    <div class="filter-card" data-filter="green" style="--filter-color: rgba(0, 255, 153, 0.15)">
+                        <div class="filter-preview green"></div>
+                        <span>Emerald</span>
+                    </div>
+                    <div class="filter-card" data-filter="blue" style="--filter-color: rgba(0, 153, 255, 0.15)">
+                        <div class="filter-preview blue"></div>
+                        <span>Cyber Blue</span>
+                    </div>
+                    <div class="filter-card" data-filter="red" style="--filter-color: rgba(255, 0, 0, 0.15)">
+                        <div class="filter-preview red"></div>
+                        <span>Warm Sunset</span>
+                    </div>
+                    <div class="filter-card" data-filter="sepia">
+                        <div class="filter-preview sepia"></div>
+                        <span>Vintage</span>
+                    </div>
+                    <div class="filter-card" data-filter="grayscale">
+                        <div class="filter-preview grayscale"></div>
+                        <span>B&W Noir</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Hand Capture Buttons -->
+        <section class="capture-controls">
+            <!-- Record Toggle -->
+            <button id="record-btn" class="action-btn record-action" title="Record Video">
+                <div class="record-inner"></div>
+            </button>
+            
+            <!-- Snapshot Capture -->
+            <button id="capture-btn" class="action-btn capture-action" title="Capture Photo">
+                <div class="capture-inner"></div>
+            </button>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="db.js"></script>
+    <script src="audio.js"></script>
+    <script src="camera.js"></script>
+</body>
+</html>
